@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti ✦</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lila: #b39ddb;
+    --lila-deep: #7c4dff;
+    --lila-glow: #ce93d8;
+    --guindo: #880e4f;
+    --guindo-light: #c2185b;
+    --guindo-glow: #f06292;
+    --azul: #1565c0;
+    --azul-light: #42a5f5;
+    --azul-glow: #90caf9;
+    --plomo: #546e7a;
+    --plomo-light: #90a4ae;
+    --plomo-dark: #263238;
+    --negro: #0a0a0f;
+    --negro2: #0d0d1a;
+    --blanco: #f0e6ff;
+    --scan-line: rgba(179,157,219,0.03);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--negro);
+    color: var(--blanco);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ─── FONDO ANIMADO ROBÓTICO ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 40px, var(--scan-line) 40px, var(--scan-line) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, var(--scan-line) 40px, var(--scan-line) 41px);
+    pointer-events: none;
+    z-index: 0;
+    animation: gridMove 20s linear infinite;
+  }
+
+  @keyframes gridMove {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(40px, 40px); }
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 30%, rgba(124,77,255,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 80% 70%, rgba(136,14,79,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(21,101,192,0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── PARTÍCULAS FLOTANTES ─── */
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: float linear infinite;
+    opacity: 0;
+  }
+  @keyframes float {
+    0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-100px) scale(1.2); opacity: 0; }
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(124,77,255,0.25);
+  }
+
+  .nav-logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: 0.3em;
+    background: linear-gradient(90deg, var(--lila), var(--guindo-glow), var(--azul-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--plomo-light);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--lila), var(--guindo-glow));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--lila); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--guindo-glow);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-badge::before,
+  .hero-badge::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--guindo-glow);
+    opacity: 0.6;
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .hero-title .line1 {
+    display: block;
+    background: linear-gradient(135deg, var(--blanco) 0%, var(--lila) 50%, var(--lila-glow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px rgba(179,157,219,0.3));
+  }
+
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--guindo-glow) 0%, var(--guindo-light) 50%, var(--guindo) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px rgba(194,24,91,0.4));
+  }
+
+  .glitch {
+    position: relative;
+    animation: glitchAnim 4s infinite;
+  }
+
+  @keyframes glitchAnim {
+    0%, 95%, 100% { transform: none; }
+    96% { transform: skew(-1deg) translateX(-2px); }
+    97% { transform: skew(1deg) translateX(2px); }
+    98% { transform: none; }
+  }
+
+  .hero-sub {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 300;
+    color: var(--plomo-light);
+    letter-spacing: 0.1em;
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  .hero-sub em {
+    font-style: italic;
+    color: var(--lila);
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--lila-deep), var(--guindo));
+    color: #fff;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--lila-glow), var(--guindo-glow));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn-primary:hover::before { opacity: 1; }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--lila);
+    border: 1px solid rgba(179,157,219,0.4);
+  }
+  .btn-secondary:hover {
+    background: rgba(124,77,255,0.1);
+    border-color: var(--lila);
+  }
+
+  .btn span { position: relative; z-index: 1; }
+
+  /* ─── DECORACIÓN HEX ─── */
+  .hex-deco {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    opacity: 0.06;
+    animation: rotateSlow 30s linear infinite;
+  }
+  .hex-deco.left  { left: -100px; top: 20%; }
+  .hex-deco.right { right: -100px; bottom: 20%; animation-direction: reverse; }
+
+  @keyframes rotateSlow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* ─── SECCIÓN GENÉRICA ─── */
+  section {
+    position: relative;
+    z-index: 2;
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--guindo-glow);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    background: linear-gradient(135deg, var(--lila) 0%, var(--azul-glow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ─── DIVISOR ─── */
+  .divider {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--lila-deep), var(--guindo), var(--azul), transparent);
+    margin: 0;
+    overflow: visible;
+  }
+  .divider::after {
+    content: '◆';
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--lila);
+    font-size: 0.6rem;
+    background: var(--negro);
+    padding: 0 0.5rem;
+  }
+
+  /* ─── GALERÍA DE FOTOS ─── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* ════════════════════════════════
+     ZONA PARA TUS FOTOS
+     Para agregar tu foto:
+     1. Sube la imagen a la misma carpeta que este archivo
+     2. Reemplaza "TU-FOTO-1.jpg" con el nombre de tu imagen
+     3. Cambia el "alt" con una descripción bonita
+     Ejemplo: <img src="foto-juntos.jpg" alt="Nosotros en el parque">
+  ════════════════════════════════ */
+  .photo-card {
+    position: relative;
+    border: 1px solid rgba(124,77,255,0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    background: var(--negro2);
+    transition: all 0.4s;
+    group: true;
+  }
+
+  .photo-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(124,77,255,0.15), rgba(136,14,79,0.15));
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .photo-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: rgba(206,147,216,0.5);
+    box-shadow: 0 20px 60px rgba(124,77,255,0.2), 0 0 30px rgba(136,14,79,0.15);
+  }
+
+  .photo-card:hover::before { opacity: 1; }
+
+  .photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s;
+  }
+
+  .photo-card:hover img { transform: scale(1.05); }
+
+  .photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: var(--plomo);
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .photo-placeholder .ph-icon {
+    font-size: 2.5rem;
+    opacity: 0.3;
+  }
+
+  .photo-placeholder p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    opacity: 0.4;
+    line-height: 1.8;
+  }
+
+  .photo-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 1.5rem 1rem 1rem;
+    background: linear-gradient(transparent, rgba(10,10,15,0.9));
+    z-index: 2;
+    transform: translateY(100%);
+    transition: transform 0.4s;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    color: var(--lila-glow);
+  }
+
+  .photo-card:hover .photo-caption { transform: translateY(0); }
+
+  /* ─── SECCIÓN DE VIDEOS ─── */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  /* ════════════════════════════════
+     ZONA PARA TUS VIDEOS
+     Para agregar un video de YouTube:
+     1. Abre el video en YouTube
+     2. Haz clic en "Compartir" → "Insertar"
+     3. Copia el ID del video (los caracteres después de "v=" en la URL)
+     4. Pega el ID en src="https://www.youtube.com/embed/TU-ID-AQUÍ"
+     
+     Para video local (archivo en tu compu):
+     <video controls width="100%">
+       <source src="mi-video.mp4" type="video/mp4">
+     </video>
+  ════════════════════════════════ */
+  .video-card {
+    border: 1px solid rgba(66,165,245,0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--negro2);
+    transition: all 0.4s;
+  }
+
+  .video-card:hover {
+    border-color: rgba(66,165,245,0.5);
+    box-shadow: 0 20px 60px rgba(21,101,192,0.2);
+    transform: translateY(-4px);
+  }
+
+  .video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+  }
+
+  .video-wrapper iframe,
+  .video-wrapper video {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  .video-placeholder-box {
+    aspect-ratio: 16/9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: rgba(21,101,192,0.05);
+    color: var(--plomo);
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .video-placeholder-box .ph-icon { font-size: 3rem; opacity: 0.2; }
+  .video-placeholder-box p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    opacity: 0.35;
+    line-height: 1.9;
+  }
+
+  .video-info {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid rgba(66,165,245,0.1);
+  }
+
+  .video-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--azul-glow);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .video-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--blanco);
+    opacity: 0.8;
+  }
+
+  /* ─── MENSAJE ESPECIAL ─── */
+  .message-section {
+    background: linear-gradient(135deg, rgba(124,77,255,0.05), rgba(136,14,79,0.05));
+    border: 1px solid rgba(124,77,255,0.15);
+    border-radius: 4px;
+    padding: 4rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .message-section::before {
+    content: '❝';
+    position: absolute;
+    top: -1rem;
+    left: 2rem;
+    font-size: 8rem;
+    color: var(--lila-deep);
+    opacity: 0.08;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  .message-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 300;
+    color: var(--plomo-light);
+    line-height: 1.9;
+    letter-spacing: 0.05em;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .message-text strong {
+    font-weight: 600;
+    background: linear-gradient(90deg, var(--lila), var(--guindo-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .message-signature {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--guindo-glow);
+    opacity: 0.7;
+  }
+
+  /* ─── STATS / DATOS CUTE ─── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .stat-card {
+    border: 1px solid rgba(124,77,255,0.15);
+    border-radius: 4px;
+    padding: 1.5rem;
+    text-align: center;
+    background: rgba(10,10,15,0.6);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--lila-deep), var(--guindo), var(--azul));
+  }
+
+  .stat-card:hover {
+    border-color: rgba(206,147,216,0.3);
+    transform: translateY(-3px);
+    background: rgba(124,77,255,0.05);
+  }
+
+  .stat-number {
+    font-family: 'Orbitron', monospace;
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--lila), var(--lila-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--plomo-light);
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  /* ─── GALERÍA TIPO POLAROID / COLISIÓN ─── */
+  .polaroid-zone {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    padding: 2rem 0;
+  }
+
+  /* ════════════════════════════════
+     ZONA DE FOTOS POLAROID
+     Cada .polaroid-wrap es una foto individual.
+     Cambia src="TU-FOTO.jpg" por el nombre de tu imagen.
+     El texto debajo es el pie de foto, puedes escribir lo que quieras.
+  ════════════════════════════════ */
+  .polaroid-wrap {
+    background: rgba(20,15,35,0.9);
+    border: 1px solid rgba(179,157,219,0.15);
+    padding: 1rem 1rem 2.5rem;
+    width: 220px;
+    transform: rotate(var(--rot, -2deg));
+    transition: all 0.4s;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .polaroid-wrap:hover {
+    transform: rotate(0deg) scale(1.05);
+    border-color: rgba(179,157,219,0.4);
+    z-index: 10;
+    box-shadow: 0 20px 60px rgba(124,77,255,0.25);
+  }
+
+  .polaroid-img-zone {
+    width: 100%;
+    aspect-ratio: 1;
+    background: rgba(38,35,56,0.5);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .polaroid-img-zone img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .polaroid-img-placeholder {
+    font-size: 2rem;
+    opacity: 0.15;
+    text-align: center;
+    color: var(--lila);
+  }
+
+  .polaroid-caption {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--plomo-light);
+    text-align: center;
+    opacity: 0.7;
+    line-height: 1.5;
+  }
+
+  .polaroid-sticker {
+    position: absolute;
+    top: -10px; right: -10px;
+    background: linear-gradient(135deg, var(--guindo), var(--lila-deep));
+    color: white;
+    font-size: 0.55rem;
+    font-family: 'Orbitron', monospace;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.6rem;
+    clip-path: polygon(5px 0%, 100% 0%, calc(100% - 5px) 100%, 0% 100%);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid rgba(124,77,255,0.15);
+    padding: 3rem 2rem;
+    text-align: center;
+    background: rgba(10,10,15,0.8);
+  }
+
+  .footer-logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, var(--lila), var(--guindo-glow), var(--azul-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--plomo);
+    opacity: 0.5;
+    margin-bottom: 2rem;
+  }
+
+  .footer-heart {
+    font-size: 1.5rem;
+    animation: heartbeat 1.4s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14%  { transform: scale(1.3); }
+    28%  { transform: scale(1); }
+    42%  { transform: scale(1.3); }
+    70%  { transform: scale(1); }
+  }
+
+  /* ─── LÍNEA DE ESCANEO HERO ─── */
+  .scan-beam {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--lila-glow), transparent);
+    animation: scan 4s linear infinite;
+    opacity: 0.4;
+  }
+
+  @keyframes scan {
+    0%   { top: 0; }
+    100% { top: 100%; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 0.75rem 1rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.6rem; }
+    section { padding: 4rem 1rem; }
+    .message-section { padding: 2.5rem 1.5rem; }
+    .polaroid-wrap { width: 160px; }
+    .hero-buttons { flex-direction: column; align-items: center; }
+    .btn { width: 100%; max-width: 260px; text-align: center; }
+  }
+
+  @media (max-width: 480px) {
+    .nav-links { display: none; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .video-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ─── ANIMACIONES DE ENTRADA ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── TYPING CURSOR ─── */
+  .cursor-blink {
+    display: inline-block;
+    width: 3px;
+    height: 1em;
+    background: var(--lila-glow);
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* ─── GALAXIA ─── */
+  .galaxy-section {
+    position: relative;
+    z-index: 2;
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  #gal-wrap {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(124,77,255,0.25);
+    box-shadow: 0 0 80px rgba(124,77,255,0.1), 0 0 40px rgba(136,14,79,0.07);
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    background: #01000d;
+  }
+  #gal-wrap:active { cursor: grabbing; }
+  #gal-cvs { display:block; width:100%; height:100%; }
+
+  .gal-ui-btn {
+    position: absolute;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    background: rgba(10,8,22,0.75);
+    border: 1px solid rgba(124,77,255,0.35);
+    color: #b39ddb;
+    padding: 5px 11px;
+    border-radius: 3px;
+    cursor: pointer;
+    z-index: 20;
+  }
+  .gal-ui-btn:hover { background: rgba(124,77,255,0.25); }
+  #gal-hint-txt {
+    position: absolute;
+    bottom: 12px; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.18em;
+    color: rgba(179,157,219,0.38);
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 20;
+  }
+
+  @media (max-width: 768px) { #gal-wrap { height: 440px; } }
+  @media (max-width: 480px) { #gal-wrap { height: 340px; } }
+</style>
+</head>
+<body>
+
+<!-- PARTÍCULAS -->
+<div class="particles" id="particles"></div>
+
+<!-- NAVEGACIÓN -->
+<nav>
+  <div class="nav-logo">✦ P A R A . T I MI DIEGO MI NIÑO</div>
+
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="scan-beam"></div>
+
+  <!-- Hexágono decorativo SVG izquierdo -->
+  <svg class="hex-deco left" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="100,10 190,55 190,145 100,190 10,145 10,55" stroke="#b39ddb" stroke-width="1" fill="none"/>
+    <polygon points="100,30 170,67 170,133 100,170 30,133 30,67" stroke="#880e4f" stroke-width="0.5" fill="none"/>
+    <polygon points="100,50 150,79 150,121 100,150 50,121 50,79" stroke="#42a5f5" stroke-width="0.5" fill="none"/>
+  </svg>
+
+  <!-- Hexágono decorativo SVG derecho -->
+  <svg class="hex-deco right" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="100,10 190,55 190,145 100,190 10,145 10,55" stroke="#42a5f5" stroke-width="1" fill="none"/>
+    <polygon points="100,30 170,67 170,133 100,170 30,133 30,67" stroke="#b39ddb" stroke-width="0.5" fill="none"/>
+    <polygon points="100,50 150,79 150,121 100,150 50,121 50,79" stroke="#880e4f" stroke-width="0.5" fill="none"/>
+  </svg>
+
+  <div class="hero-badge">◈ PARA TI MI AMOR◈</div>
+
+  <h1 class="hero-title glitch">
+    <span class="line1">HOLA,</span>
+    <span class="line2">MI AMOR<span class="cursor-blink"></span></span>
+  </h1>
+
+  <p class="hero-sub">
+    Nose que me isiste pero me tienes pensado en ti cada dia y quise hacer algo para ti.<br>
+    <em>Porque mereces algo tan único como eres.</em>
+  </p>
+
+  <div class="hero-buttons">
+    <a href="#fotos" class="btn btn-primary"><span>✦ Ver Fotos</span></a>
+    <a href="#mensaje" class="btn btn-secondary"><span>Leer Mensaje</span></a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECCIÓN FOTOS - CUADRÍCULA -->
+<section id="fotos">
+  <div class="section-header fade-in">
+    <span class="section-tag">//SOLO DEJAME MOSTRARTE COMO TE AMO</span>
+    <h2 class="section-title">VERAS QUE NO TE ARREPENTIRAS</h2>
+  </div>
+
+  <div class="gallery-grid">
+
+    <!-- ════════════════════════════════════
+         FOTO 1 — Cambia src="TU-FOTO-1.jpg"
+         con el nombre real de tu imagen.
+         El alt="" describe la foto.
+         Cambia el texto de .photo-caption.
+    ═════════════════════════════════════ -->
+    <div class="photo-card fade-in">
+      <!-- OPCIÓN A: Con tu foto ↓ (quita el comentario y pon tu imagen) -->
+      <img src="TU-FOTO-1.jpeg" alt="Descripción de la foto 1"> 
+
+      <!-- OPCIÓN B: Placeholder mientras agregas la foto (borra esto cuando pongas tu foto) -->
+      <div class="photo-placeholder">
+        <div class="ph-icon">◈</div>
+        <p>FOTO 1<br>TU-FOTO-1.jpg<br>reemplaza esta sección</p>
+      </div>
+      <div class="photo-caption">✦TE AMO</div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         FOTO 2
+    ═════════════════════════════════════ -->
+    <div class="photo-card fade-in">
+      <img src="TU-FOTO-2.jpeg" alt="Descripción de la foto 2">
+      <div class="photo-placeholder">
+        <div class="ph-icon">◈</div>
+        <p>FOTO 2<br>TU-FOTO-2.jpg<br>reemplaza esta sección</p>
+      </div>
+      <div class="photo-caption">✦TE QUIERO</div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         FOTO 3
+    ═════════════════════════════════════ -->
+    <div class="photo-card fade-in">
+      <img src="TU-FOTO-3.jpeg" alt="Descripción de la foto 3"> 
+      <div class="photo-placeholder">
+        <div class="ph-icon">◈</div>
+        <p>FOTO 3<br>TU-FOTO-3.jpg<br>reemplaza esta sección</p>
+      </div>
+      <div class="photo-caption">✦TE ADORO</div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         FOTO 4
+    ═════════════════════════════════════ -->
+    <div class="photo-card fade-in">
+      <img src="TU-FOTO-4.jpeg" alt="Descripción de la foto 4">
+      <div class="photo-placeholder">
+        <div class="ph-icon">◈</div>
+        <p>FOTO 4<br>TU-FOTO-4.jpg<br>reemplaza esta sección</p>
+      </div>
+      <div class="photo-caption">✦ME ENCANTAS</div>
+    </div>
+
+  </div><!-- /gallery-grid -->
+</section>
+
+<div class="divider"></div>
+
+<!-- SECCIÓN POLAROID -->
+<section id="momentos">
+  <div class="section-header fade-in">
+    <span class="section-tag">//DEJAME AMARTE A MI MANERA</span>
+    <h2 class="section-title">DEJAME CUIDARTE Y HACERTE FELIZ</h2>
+  </div>
+
+  <div class="polaroid-zone">
+
+    <!-- ════════════════════════════════════
+         POLAROID 1
+         Cambia el src y el texto de .polaroid-caption
+    ═════════════════════════════════════ -->
+    <div class="polaroid-wrap" style="--rot: -3deg;">
+      <div class="polaroid-img-zone">
+        <img src="TU-FOTO-POLAROID-1.jpeg" alt="Momento especial"> 
+      </div>
+      <div class="polaroid-caption">LEE CON ATENCION✦</div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         POLAROID 2
+    ═════════════════════════════════════ -->
+    <div class="polaroid-wrap" style="--rot: 2deg;">
+      <div class="polaroid-img-zone">
+        <img src="TU-FOTO-POLAROID-2.jpeg" alt="Otro momento"> 
+      </div>
+      <div class="polaroid-caption">MIRA LO QUE DICE♡</div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         POLAROID 3
+    ═════════════════════════════════════ -->
+    <div class="polaroid-wrap" style="--rot: -1.5deg;">
+      <div class="polaroid-img-zone">
+        <img src="TU-FOTO-POLAROID-3.jpeg" alt="Recuerdo"> 
+      </div>
+      <div class="polaroid-caption">TODO ES VERDAD✧</div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         POLAROID 4
+    ═════════════════════════════════════ -->
+    <div class="polaroid-wrap" style="--rot: 3.5deg;">
+      <div class="polaroid-img-zone">
+        <img src="TU-FOTO-POLAROID-4.jpeg" alt="Especial"> 
+      </div>
+      <div class="polaroid-caption">JUNTOS SI?∞</div>
+    </div>
+
+  </div><!-- /polaroid-zone -->
+</section>
+
+<div class="divider"></div>
+
+<!-- SECCIÓN VIDEOS -->
+<section id="videos">
+  <div class="section-header fade-in">
+    <span class="section-tag">// 03 — videos</span>
+    <h2 class="section-title">ESCUCHA</h2>
+  </div>
+
+  <div class="video-grid">
+
+    <!-- ════════════════════════════════════
+         VIDEO 1 — YouTube
+         Para poner tu video de YouTube:
+         1. Abre el video en YouTube
+         2. Copia la URL, ejemplo: https://www.youtube.com/watch?v=dQw4w9WgXcQ
+         3. El ID del video es: dQw4w9WgXcQ (lo que está después de v=)
+         4. Reemplaza TU-VIDEO-ID-AQUÍ con ese ID
+    ═════════════════════════════════════ -->
+    <div class="video-card fade-in">
+      <!-- OPCIÓN A: YouTube (quita comentario y pon tu ID de video) -->
+      <!--
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/TU-VIDEO-ID-AQUÍ"
+          title="Video 1"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      -->
+
+      <!-- OPCIÓN B: Video local .mp4 (quita comentario y pon tu archivo) -->
+      
+      <div class="video-wrapper">
+        <video controls>
+          <source src="TU-VIDEO.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="video-info">
+        <div class="video-label">Video · 01</div>
+        <!-- Cambia este texto con el nombre de tu video -->
+        <div class="video-title">ESCUCHA</div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         VIDEO 2
+    ═════════════════════════════════════ -->
+    <div class="video-card fade-in">
+      <!-- OPCIÓN A: YouTube -->
+      <!--
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/TU-VIDEO-ID-2"
+          title="Video 2"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      -->
+
+        <div class="video-wrapper">
+          <video controls>
+            <source src="TU-VIDEO2.mp4" type="video/mp4">
+          </video>
+        </div>
+
+      <div class="video-info">
+        <div class="video-label">Video · 02</div>
+        <!-- Cambia este texto -->
+        <div class="video-title">ESCUCHA</div>
+      </div>
+    </div>
+
+  </div><!-- /video-grid -->
+</section>
+
+<div class="divider"></div>
+
+<!-- SECCIÓN MENSAJE -->
+<section id="mensaje">
+  <div class="section-header fade-in">
+    <span class="section-tag">// 04 — para ti</span>
+    <h2 class="section-title">Desde Mi Corazón</h2>
+  </div>
+
+  <div class="message-section fade-in">
+    <!-- ════════════════════════════════════
+         TU MENSAJE PERSONAL
+         Cambia este texto con tus propias palabras.
+         Puedes usar <strong>texto</strong> para resaltar palabras en lila.
+    ═════════════════════════════════════ -->
+    <p class="message-text">
+      Hay personas que llegan a tu vida como una luz que no esperabas,
+      y tú eres exactamente eso para mí. <strong>Cada conversación contigo</strong>
+      me hace sonreír sin razón. Me alegra mucho estar <strong>a tu lado</strong>,
+      y quiero que sepas que para mí eres <strong>especial</strong>.
+      Este pequeño espacio digital es todo tuyo hecho con mucho cariño para ti.
+    </p>
+    <!-- Cambia "— Con cariño, Tú" con tu firma -->
+    <div class="message-signature">— Con cariño, Kelly Esvenka  ✦</div>
+  </div>
+
+  <!-- DATOS LINDOS / ESTADÍSTICAS -->
+  <div class="stats-grid fade-in">
+    <!-- Cambia los números y etiquetas con los tuyos -->
+    <div class="stat-card">
+      <span class="stat-number">100%</span>
+      <span class="stat-label">TE AMO</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">∞</span>
+      <span class="stat-label">Sonrisas que me das</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">100%</span>
+      <span class="stat-label">Especial para mí</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">1</span>
+      <span class="stat-label">Persona como tú</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     GALAXIA VÍA LÁCTEA 3D
+     • Arrastra para girar (360°/900°)
+     • Pellizca o rueda para acercar/alejar
+     • Las fotos se leen de img1.jpg, img2.jpg, img3.jpg, img4.jpg
+       (pon esos archivos en la misma carpeta que este HTML)
+     • También puedes cambiar los nombres abajo en JS: GAL_IMGS
+═══════════════════════════════════════ -->
+<section id="galaxia" class="galaxy-section">
+  <div class="section-header fade-in">
+    <span class="section-tag">// MIRA ESTA HERMOSO</span>
+    <h2 class="section-title">ME ENCANTA TANTO COMO TU</h2>
+  </div>
+  <div id="gal-wrap" class="fade-in">
+    <canvas id="gal-cvs"></canvas>
+    <button class="gal-ui-btn" id="gal-spd-btn" style="top:12px;right:12px;">◈ velocidad</button>
+    <button class="gal-ui-btn" id="gal-rst-btn" style="top:12px;left:12px;">↺ reset</button>
+    <div id="gal-hint-txt">✦ arrastra · pellizca para zoom · gira 360°</div>
+  </div>
+</section>
+
+<!-- ESTADÍSTICAS DEL CORAZÓN -->
+<section id="corazon" style="position:relative;z-index:2;padding:5rem 2rem;max-width:900px;margin:0 auto;text-align:center;">
+  <div class="section-header fade-in">
+    <span class="section-tag">// datos vitales ves lo que ocacionas/span>
+    <h2 class="section-title">ves por tu culpa</h2>
+  </div>
+
+  <div class="heart-stats-wrap fade-in" style="display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;margin-top:2rem;">
+
+    <!-- CORAZÓN NORMAL -->
+    <div class="heart-stat-card" style="
+      flex:1 1 260px;
+      max-width:340px;
+      background:rgba(10,10,15,0.7);
+      border:1px solid rgba(124,77,255,0.25);
+      border-radius:8px;
+      padding:2.5rem 2rem;
+      position:relative;
+      overflow:hidden;
+    ">
+      <div style="
+        position:absolute;top:0;left:0;right:0;height:2px;
+        background:linear-gradient(90deg,var(--plomo),var(--azul-glow),var(--plomo));
+      "></div>
+      <div style="font-size:3.5rem;margin-bottom:1rem;line-height:1;animation:heartbeat 2s ease-in-out infinite;">🤍</div>
+      <div style="
+        font-family:'Space Mono',monospace;font-size:0.55rem;
+        letter-spacing:0.4em;color:var(--plomo-light);text-transform:uppercase;
+        margin-bottom:0.75rem;opacity:0.6;
+      ">modo: reposo</div>
+      <div style="
+        font-family:'Orbitron',monospace;font-size:1.6rem;font-weight:900;
+        background:linear-gradient(135deg,var(--azul-glow),var(--lila));
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+        margin-bottom:0.5rem;
+      ">72 bpm</div>
+      <div style="
+        font-family:'Rajdhani',sans-serif;font-size:1.1rem;
+        color:var(--plomo-light);letter-spacing:0.08em;line-height:1.6;
+      ">Mi corazón normal</div>
+      <!-- mini EKG decorativo -->
+      <svg viewBox="0 0 200 40" style="width:100%;margin-top:1.2rem;opacity:0.35;" xmlns="http://www.w3.org/2000/svg">
+        <polyline points="0,20 30,20 40,20 50,20 60,20 70,20 80,20 90,20 100,20 110,20 120,20 130,20 140,20 150,20 160,20 170,20 200,20"
+          fill="none" stroke="#90caf9" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <!-- VS badge -->
+    <div style="
+      display:flex;align-items:center;justify-content:center;
+      font-family:'Orbitron',monospace;font-size:0.75rem;letter-spacing:0.3em;
+      color:var(--guindo-glow);flex-shrink:0;align-self:center;
+      text-shadow:0 0 15px rgba(240,98,146,0.5);
+    ">el cambio que provocas</div>
+
+    <!-- CORAZÓN CUANDO TE VE -->
+    <div class="heart-stat-card" style="
+      flex:1 1 260px;
+      max-width:340px;
+      background:rgba(10,10,15,0.7);
+      border:1px solid rgba(240,98,146,0.35);
+      border-radius:8px;
+      padding:2.5rem 2rem;
+      position:relative;
+      overflow:hidden;
+      box-shadow:0 0 40px rgba(240,98,146,0.08);
+    ">
+      <div style="
+        position:absolute;top:0;left:0;right:0;height:2px;
+        background:linear-gradient(90deg,var(--guindo),var(--guindo-glow),var(--lila-glow));
+      "></div>
+      <div style="font-size:3.5rem;margin-bottom:1rem;line-height:1;animation:heartbeat 0.55s ease-in-out infinite;">❤️</div>
+      <div style="
+        font-family:'Space Mono',monospace;font-size:0.55rem;
+        letter-spacing:0.4em;color:var(--guindo-glow);text-transform:uppercase;
+        margin-bottom:0.75rem;opacity:0.8;
+      ">modo: te veo</div>
+      <div style="
+        font-family:'Orbitron',monospace;font-size:1.6rem;font-weight:900;
+        background:linear-gradient(135deg,var(--guindo-glow),var(--lila-glow));
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+        margin-bottom:0.5rem;
+      ">∞ bpm</div>
+      <div style="
+        font-family:'Rajdhani',sans-serif;font-size:1.1rem;
+        color:var(--blanco);letter-spacing:0.08em;line-height:1.6;
+      ">Mi corazón cuando te veo</div>
+      <!-- mini EKG loco decorativo -->
+      <svg viewBox="0 0 200 40" style="width:100%;margin-top:1.2rem;opacity:0.5;" xmlns="http://www.w3.org/2000/svg">
+        <polyline points="0,20 15,20 25,5 30,35 35,2 40,38 45,20 60,20 75,20 85,5 90,35 95,2 100,38 105,20 120,20 135,20 145,5 150,35 155,2 160,38 165,20 185,20 200,20"
+          fill="none" stroke="#f06292" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FRASE FINAL DE CIERRE -->
+<section style="position:relative;z-index:2;padding:4rem 2rem;max-width:750px;margin:0 auto;text-align:center;">
+  <div class="fade-in" style="
+    background:linear-gradient(135deg,rgba(124,77,255,0.07),rgba(136,14,79,0.07));
+    border:1px solid rgba(179,157,219,0.2);
+    border-radius:8px;
+    padding:3.5rem 2.5rem;
+    position:relative;
+    overflow:hidden;
+  ">
+    <!-- destellos de esquina -->
+    <div style="position:absolute;top:12px;left:16px;color:var(--lila);opacity:0.3;font-size:1.2rem;">✦</div>
+    <div style="position:absolute;top:12px;right:16px;color:var(--guindo-glow);opacity:0.3;font-size:1.2rem;">✦</div>
+    <div style="position:absolute;bottom:12px;left:16px;color:var(--azul-glow);opacity:0.3;font-size:1.2rem;">✦</div>
+    <div style="position:absolute;bottom:12px;right:16px;color:var(--lila-glow);opacity:0.3;font-size:1.2rem;">✦</div>
+
+    <div style="
+      font-family:'Space Mono',monospace;font-size:0.6rem;
+      letter-spacing:0.4em;color:var(--guindo-glow);text-transform:uppercase;
+      margin-bottom:1.5rem;opacity:0.7;
+    ">// mensaje final</div>
+
+    <p style="
+      font-family:'Rajdhani',sans-serif;
+      font-size:clamp(1.15rem,3vw,1.6rem);
+      font-weight:300;
+      line-height:1.85;
+      color:var(--plomo-light);
+      letter-spacing:0.06em;
+      margin-bottom:2rem;
+    ">
+      Espero que te haya gustado 🌸<br>
+      Lo hice con todo mi amor para ti,<br>
+      <span style="
+        background:linear-gradient(90deg,var(--lila),var(--guindo-glow));
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+        font-weight:600;
+      ">cada estrella, cada foto, cada palabra</span><br>
+      fue pensando en ti. 💜
+    </p>
+
+    <div style="
+      font-family:'Space Mono',monospace;font-size:0.7rem;
+      letter-spacing:0.25em;color:var(--guindo-glow);opacity:0.6;
+    ">— con todo mi amor, tu Kelly ✦</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER CREATIVO -->
+<footer style="position:relative;z-index:2;overflow:hidden;">
+  <!-- fondo sutil -->
+  <div style="
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(124,77,255,0.06),transparent);
+    pointer-events:none;
+  "></div>
+
+  <div style="
+    max-width:900px;margin:0 auto;
+    padding:3rem 2rem 2rem;
+    text-align:center;
+    position:relative;
+  ">
+
+    <!-- firma con código-nombre -->
+    <div style="
+      font-family:'Space Mono',monospace;
+      font-size:0.55rem;letter-spacing:0.5em;
+      color:var(--plomo);opacity:0.35;
+      text-transform:uppercase;
+      margin-bottom:0.5rem;
+    ">dev · designed · deployed by</div>
+
+    <div style="
+      font-family:'Orbitron',monospace;
+      font-size:clamp(0.9rem,3vw,1.4rem);
+      font-weight:900;
+      letter-spacing:0.15em;
+      background:linear-gradient(90deg,var(--lila),var(--guindo-glow),var(--azul-glow),var(--lila));
+      background-size:200% auto;
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      animation:shimmer 4s linear infinite;
+      margin-bottom:0.4rem;
+    ">K E K E</div>
+
+    <div style="
+      font-family:'Space Mono',monospace;
+      font-size:0.6rem;letter-spacing:0.22em;
+      color:var(--plomo-light);opacity:0.45;
+      margin-bottom:1.8rem;
+    ">Kelly Esvenka Jimenez Quenta</div>
+
+    <!-- barra de tags -->
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;margin-bottom:2rem;">
+      <span style="
+        font-family:'Space Mono',monospace;font-size:0.5rem;letter-spacing:0.2em;
+        border:1px solid rgba(179,157,219,0.2);border-radius:2px;
+        padding:0.25rem 0.65rem;color:var(--lila);opacity:0.6;
+      ">#hecho-con-amor</span>
+      <span style="
+        font-family:'Space Mono',monospace;font-size:0.5rem;letter-spacing:0.2em;
+        border:1px solid rgba(240,98,146,0.2);border-radius:2px;
+        padding:0.25rem 0.65rem;color:var(--guindo-glow);opacity:0.6;
+      ">#para-ti</span>
+      <span style="
+        font-family:'Space Mono',monospace;font-size:0.5rem;letter-spacing:0.2em;
+        border:1px solid rgba(144,202,249,0.2);border-radius:2px;
+        padding:0.25rem 0.65rem;color:var(--azul-glow);opacity:0.6;
+      ">#mi-niño</span>
+      <span style="
+        font-family:'Space Mono',monospace;font-size:0.5rem;letter-spacing:0.2em;
+        border:1px solid rgba(206,147,216,0.2);border-radius:2px;
+        padding:0.25rem 0.65rem;color:var(--lila-glow);opacity:0.6;
+      ">#Diego 💜</span>
+    </div>
+
+    <!-- corazón pulsante y línea -->
+    <div style="display:flex;align-items:center;gap:1rem;justify-content:center;margin-bottom:1.5rem;">
+      <div style="flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(124,77,255,0.25));"></div>
+      <span style="font-size:1.2rem;animation:heartbeat 1.4s ease-in-out infinite;display:inline-block;">♡</span>
+      <div style="flex:1;height:1px;background:linear-gradient(90deg,rgba(124,77,255,0.25),transparent);"></div>
+    </div>
+
+    <div style="
+      font-family:'Space Mono',monospace;
+      font-size:0.5rem;letter-spacing:0.3em;
+      color:var(--plomo);opacity:0.25;
+      text-transform:uppercase;
+    ">© 2025 · sistema v1.0 · todos los sentimientos reservados</div>
+
+  </div>
+</footer>
+
+<style>
+  @keyframes shimmer {
+    0%   { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  /* responsive corazones */
+  @media (max-width: 600px) {
+    .heart-stats-wrap { flex-direction: column; align-items: center; }
+    .heart-stats-wrap > div[style*="VS"] { transform: rotate(90deg); }
+  }
+</style>
+
+<script>
+  /* ── Partículas flotantes ── */
+  const colors = ['#b39ddb','#ce93d8','#c2185b','#f06292','#42a5f5','#90caf9','#546e7a'];
+  const container = document.getElementById('particles');
+  for(let i = 0; i < 35; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      background: ${colors[Math.floor(Math.random()*colors.length)]};
+      left: ${Math.random()*100}%;
+      animation-duration: ${Math.random()*15+10}s;
+      animation-delay: ${Math.random()*10}s;
+    `;
+    container.appendChild(p);
+  }
+
+  /* ── Animación fade-in al hacer scroll ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  /* ── Contador de días (opcional) ──
+     Cambia la fecha de inicio: año, mes-1, día
+     Ejemplo: 14 de mayo 2025 → new Date(2025, 4, 14)
+  ── */
+  const startDate = new Date(2025, 0, 1); // ← CAMBIA ESTA FECHA
+  const today = new Date();
+  const diffTime = Math.abs(today - startDate);
+  const diffDays = Math.floor(diffTime / (1000*60*60*24));
+  const el = document.getElementById('days-count');
+  if(el) {
+    let count = 0;
+    const interval = setInterval(() => {
+      count += Math.ceil(diffDays / 60);
+      if(count >= diffDays) { el.textContent = diffDays; clearInterval(interval); }
+      else el.textContent = count;
+    }, 20);
+  }
+  /* ═══════════════════════════════════════════════════════
+     GALAXIA VÍA LÁCTEA — MOTOR 3D COMPLETO
+     ─────────────────────────────────────────────────────
+     FOTOS: pon tus archivos junto a este HTML con nombres:
+       img1.jpg  img2.jpg  img3.jpg  img4.jpg
+     O cambia los nombres en el array GAL_IMGS abajo.
+     ─────────────────────────────────────────────────────
+     CONTROLES:
+       • Arrastrar mouse / dedo → girar (rotación libre)
+       • Rueda del mouse       → zoom
+       • Pellizco (2 dedos)    → zoom
+       • Botón velocidad       → lenta / normal / rápida
+       • Botón reset           → vuelve a vista inicial
+  ═══════════════════════════════════════════════════════ */
+  (function(){
+    /* ── NOMBRES DE TUS FOTOS ── cambia si usas otro formato */
+    const GAL_IMGS = ['img1.png','img2.png','img3.png','img4.jpeg'];
+
+    const wrap = document.getElementById('gal-wrap');
+    const cvs  = document.getElementById('gal-cvs');
+    const ctx  = cvs.getContext('2d');
+    if(!wrap || !cvs) return;
+
+    let W, H, CX, CY;
+    function resize(){
+      W  = wrap.offsetWidth;
+      H  = wrap.offsetHeight;
+      cvs.width  = W;
+      cvs.height = H;
+      CX = W/2; CY = H/2;
+      buildStarfield();
+    }
+
+    /* ── ESTADO DE CÁMARA ── */
+    let rotX = 0.30, rotY = 0.0;  /* ángulos de vista */
+    let zoom = 1.0;                /* escala de zoom */
+    const ZOOM_MIN = 0.35, ZOOM_MAX = 3.5;
+    let velRX = 0, velRY = 0;     /* inercia de rotación */
+    let autoSpin = 0.0035;        /* velocidad auto-rotación */
+
+    function resetCamera(){
+      rotX=0.30; rotY=0; velRX=0; velRY=0; zoom=1.0;
+    }
+
+    /* ── PROYECCIÓN 3D → 2D ── */
+    function proj(x3,y3,z3){
+      /* Rotar en X */
+      const cosX=Math.cos(rotX), sinX=Math.sin(rotX);
+      const y2 = y3*cosX - z3*sinX;
+      const z2 = y3*sinX + z3*cosX;
+      /* Rotar en Y */
+      const cosY=Math.cos(rotY), sinY=Math.sin(rotY);
+      const x2 = x3*cosY + z2*sinY;
+      const z3f=-x3*sinY + z2*cosY;
+      /* Perspectiva + zoom */
+      const fov = 600;
+      const sc  = (fov/(fov + z3f + 350)) * zoom;
+      return { sx: CX + x2*sc, sy: CY + y2*sc, sc, depth: z3f };
+    }
+
+    /* ══ CAMPO DE ESTRELLAS (Vía Láctea) ══ */
+    const STAR_N   = 1100;
+    const STAR_COL = ['#ffffff','#fffde7','#e8eaf6','#b39ddb','#90caf9',
+                      '#f8bbd0','#e1f5fe','#ce93d8','#f48fb1','#ede7f6',
+                      '#d1c4e9','#bbdefb','#fff9c4'];
+    let stars = [];
+
+    function buildStarfield(){
+      stars = [];
+      for(let i=0;i<STAR_N;i++){
+        /* 60% en la banda de la Vía Láctea */
+        let x,y;
+        if(Math.random()<0.60){
+          const t = Math.random();
+          x = t*W;
+          y = H*0.15 + t*H*0.60 + (Math.random()-0.5)*180;
+        } else {
+          x = Math.random()*W;
+          y = Math.random()*H;
+        }
+        const big = Math.random()<0.03;
+        stars.push({
+          x, y,
+          r: big ? Math.random()*2.2+1.4 : Math.random()*1.1+0.15,
+          big,
+          base: Math.random()*0.55+0.35,
+          ph:   Math.random()*Math.PI*2,
+          spd:  Math.random()*0.022+0.004,
+          col:  STAR_COL[~~(Math.random()*STAR_COL.length)]
+        });
+      }
+    }
+
+    function drawStarfield(){
+      /* Fondo negro cosmos */
+      ctx.fillStyle='#01000d';
+      ctx.fillRect(0,0,W,H);
+
+      /* Nebulosa difusa de la banda */
+      const nebula=[
+        {x:W*0.25,y:H*0.35,r:120,c:'rgba(124,77,255,0.055)'},
+        {x:W*0.55,y:H*0.50,r:160,c:'rgba(136,14,79,0.045)'},
+        {x:W*0.75,y:H*0.65,r:100,c:'rgba(21,101,192,0.05)'},
+        {x:W*0.40,y:H*0.45,r:90, c:'rgba(206,147,216,0.035)'},
+      ];
+      for(const n of nebula){
+        const g=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,n.r);
+        g.addColorStop(0,n.c); g.addColorStop(1,'transparent');
+        ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+      }
+
+      /* Estrellas con parpadeo */
+      for(const s of stars){
+        s.ph += s.spd;
+        const o = s.base*(0.5+0.5*Math.sin(s.ph));
+        ctx.globalAlpha=o;
+        ctx.fillStyle=s.col;
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+        ctx.fill();
+        /* Rayitos en estrellas grandes */
+        if(s.big && o>0.5){
+          ctx.globalAlpha=o*0.35;
+          ctx.strokeStyle=s.col;
+          ctx.lineWidth=0.4;
+          const len=s.r*3.5;
+          ctx.beginPath();
+          ctx.moveTo(s.x-len,s.y); ctx.lineTo(s.x+len,s.y);
+          ctx.moveTo(s.x,s.y-len); ctx.lineTo(s.x,s.y+len);
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha=1;
+    }
+
+    /* ══ POLVO ESTELAR (brazos espirales 3D) ══ */
+    const DUST_N = 340;
+    const dust = [];
+    (function buildDust(){
+      for(let i=0;i<DUST_N;i++){
+        const arm      = ~~(Math.random()*4);
+        const armAngle = arm*(Math.PI*2/4);
+        const r        = Math.pow(Math.random(),0.42)*320+6;
+        const spiral   = r*0.018;
+        dust.push({
+          a:  Math.random()*Math.PI*2 + armAngle + spiral,
+          r,
+          y3: (Math.random()-0.5)*28,
+          sz: Math.random()*2.6+0.4,
+          col:[
+            `rgba(${100+~~(Math.random()*80)},${55+~~(Math.random()*55)},${175+~~(Math.random()*80)},`,
+            `rgba(${175+~~(Math.random()*80)},${75+~~(Math.random()*80)},${135+~~(Math.random()*85)},`,
+            `rgba(${55+~~(Math.random()*60)},${95+~~(Math.random()*85)},${195+~~(Math.random()*60)},`,
+          ][~~(Math.random()*3)],
+          alpha: Math.random()*0.6+0.2,
+          spd:  (Math.random()*0.00065+0.0001)*(Math.random()<0.5?1:-1),
+        });
+      }
+    })();
+
+    /* ══ FOTOS EN ÓRBITA ══ */
+    /* 4 órbitas elípticas inclinadas a ángulos distintos */
+    const SLOTS = [
+      { orbitR:200, a:0,           inc: 0.32,  borderCol:'#b39ddb', glowCol:'rgba(179,157,219,' },
+      { orbitR:148, a:Math.PI*.55, inc:-0.50,  borderCol:'#f06292', glowCol:'rgba(240,98,146,'  },
+      { orbitR:235, a:Math.PI,     inc: 0.20,  borderCol:'#90caf9', glowCol:'rgba(144,202,249,' },
+      { orbitR:168, a:Math.PI*1.5, inc:-0.38,  borderCol:'#ce93d8', glowCol:'rgba(206,147,216,' },
+    ];
+
+    /* Pre-cargar imágenes */
+    const photoImgs = GAL_IMGS.map((src,i)=>{
+      const img = new Image();
+      img.src   = src;
+      /* Si falla, quedará sin cargar — se dibuja placeholder */
+      return img;
+    });
+
+    /* Crear canvas circular offscreen para cada foto */
+    const photoCvs = photoImgs.map((img,i)=>{
+      const oc  = document.createElement('canvas');
+      oc.width  = 200; oc.height = 200;
+      const ox  = oc.getContext('2d');
+      img.onload = ()=>{
+        ox.clearRect(0,0,200,200);
+        ox.beginPath();
+        ox.arc(100,100,98,0,Math.PI*2);
+        ox.clip();
+        ox.drawImage(img,0,0,200,200);
+      };
+      return { cvs:oc, ctx:ox, loaded:img };
+    });
+
+    /* ── Dibujar foto circular en posición 3D ── */
+    function drawPhotoAt(slot, idx){
+      const { sx, sy, sc, depth } = slot._proj;
+      if(sc < 0.05) return;
+
+      const SZ    = Math.max(32, 88*sc*zoom);
+      const half  = SZ/2;
+      const alpha = Math.max(0.2, Math.min(1, sc*1.4));
+      const pc    = photoCvs[idx];
+      const img   = pc.loaded;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      /* Clip circular */
+      ctx.beginPath();
+      ctx.arc(sx, sy, half, 0, Math.PI*2);
+      ctx.clip();
+
+      if(img.complete && img.naturalWidth > 0){
+        ctx.drawImage(pc.cvs, sx-half, sy-half, SZ, SZ);
+      } else {
+        /* Placeholder mientras carga */
+        ctx.fillStyle = '#1a0a2e';
+        ctx.fill();
+        ctx.fillStyle = '#b39ddb';
+        ctx.font = `${~~(SZ*0.35)}px serif`;
+        ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.globalAlpha = alpha*0.4;
+        ctx.fillText('✦', sx, sy);
+      }
+
+      ctx.restore();
+
+      /* Borde brillante */
+      ctx.save();
+      ctx.globalAlpha = alpha*0.9;
+      ctx.strokeStyle = SLOTS[idx].borderCol;
+      ctx.lineWidth   = Math.max(1, 2*sc*zoom);
+      ctx.beginPath();
+      ctx.arc(sx, sy, half, 0, Math.PI*2);
+      ctx.stroke();
+      ctx.restore();
+
+      /* Halo de luz pulsante */
+      const pulse = 0.5+0.5*Math.sin(Date.now()*0.002 + idx*1.5);
+      const gr = ctx.createRadialGradient(sx,sy,half*0.8, sx,sy,half*1.6);
+      gr.addColorStop(0, SLOTS[idx].glowCol+(0.25*pulse*alpha).toFixed(3)+')');
+      gr.addColorStop(1, 'transparent');
+      ctx.save();
+      ctx.fillStyle=gr;
+      ctx.beginPath();
+      ctx.arc(sx,sy,half*1.6,0,Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+
+      /* Nombre del archivo debajo — eliminado */
+    }
+
+    /* ══ ANILLOS DE ÓRBITA ══ */
+    function drawOrbit(slot){
+      const pts=[];
+      for(let a=0; a<Math.PI*2; a+=0.06){
+        const rx=Math.cos(a)*slot.orbitR;
+        const ry=Math.sin(a)*slot.orbitR*Math.sin(slot.inc);
+        const rz=Math.sin(a)*slot.orbitR*Math.cos(slot.inc);
+        pts.push(proj(rx,ry,rz));
+      }
+      ctx.beginPath();
+      ctx.moveTo(pts[0].sx,pts[0].sy);
+      for(let j=1;j<pts.length;j++) ctx.lineTo(pts[j].sx,pts[j].sy);
+      ctx.closePath();
+      ctx.strokeStyle = slot.borderCol+'40';
+      ctx.lineWidth   = 0.5;
+      ctx.stroke();
+    }
+
+    /* ══ NÚCLEO GALÁCTICO ══ */
+    function drawCore(){
+      const c=proj(0,0,0);
+      const layers=[
+        {r:55,  a:0.75, col:'rgba(255,245,255,'},
+        {r:100, a:0.30, col:'rgba(206,147,216,'},
+        {r:170, a:0.10, col:'rgba(124,77,255,' },
+        {r:250, a:0.04, col:'rgba(136,14,79,'  },
+      ];
+      for(const l of layers){
+        const gr=ctx.createRadialGradient(c.sx,c.sy,0, c.sx,c.sy, l.r*c.sc*zoom);
+        gr.addColorStop(0, l.col+l.a+')');
+        gr.addColorStop(1,'transparent');
+        ctx.fillStyle=gr;
+        ctx.beginPath();
+        ctx.arc(c.sx,c.sy,l.r*c.sc*zoom,0,Math.PI*2);
+        ctx.fill();
+      }
+    }
+
+    /* ══ LOOP PRINCIPAL ══ */
+    function loop(){
+      requestAnimationFrame(loop);
+
+      /* Auto rotación + inercia */
+      if(!isDragging){
+        rotY  += velRY + autoSpin;
+        rotX  += velRX;
+        velRY *= 0.92;
+        velRX *= 0.92;
+        rotX   = Math.max(-Math.PI/2+0.05, Math.min(Math.PI/2-0.05, rotX));
+      }
+
+      drawStarfield();
+
+      /* Polvo estelar */
+      for(const d of dust){
+        d.a += d.spd * (autoSpin/0.003);
+        const p=proj(Math.cos(d.a)*d.r, d.y3, Math.sin(d.a)*d.r);
+        if(p.sc<0.04) continue;
+        ctx.beginPath();
+        ctx.arc(p.sx,p.sy, d.sz*p.sc*zoom, 0, Math.PI*2);
+        ctx.fillStyle = d.col + Math.min(d.alpha*p.sc*1.7*zoom,0.92).toFixed(2)+')';
+        ctx.fill();
+      }
+
+      /* Anillos de órbita */
+      for(const sl of SLOTS) drawOrbit(sl);
+
+      /* Núcleo */
+      drawCore();
+
+      /* Actualizar posición 3D de cada foto y ordenar por profundidad */
+      const order = SLOTS.map((sl,i)=>{
+        sl.a += autoSpin*(i%2===0?0.9:-0.6);
+        const x3=Math.cos(sl.a)*sl.orbitR;
+        const ry=Math.sin(sl.a)*sl.orbitR*Math.sin(sl.inc);
+        const rz=Math.sin(sl.a)*sl.orbitR*Math.cos(sl.inc);
+        sl._proj = proj(x3,ry,rz);
+        return i;
+      });
+      order.sort((a,b)=> SLOTS[a]._proj.depth - SLOTS[b]._proj.depth);
+      for(const i of order) drawPhotoAt(SLOTS[i], i);
+    }
+
+    /* ══ INTERACCIÓN — ARRASTRAR ══ */
+    let isDragging=false, lastX=0, lastY=0;
+
+    wrap.addEventListener('mousedown',e=>{
+      isDragging=true; lastX=e.clientX; lastY=e.clientY;
+      velRX=velRY=0;
+    });
+    window.addEventListener('mousemove',e=>{
+      if(!isDragging) return;
+      const dx=e.clientX-lastX, dy=e.clientY-lastY;
+      rotY += dx*0.006; rotX += dy*0.006;
+      rotX = Math.max(-Math.PI/2+0.05, Math.min(Math.PI/2-0.05, rotX));
+      velRY=dx*0.006; velRX=dy*0.006;
+      lastX=e.clientX; lastY=e.clientY;
+    });
+    window.addEventListener('mouseup',()=>{ isDragging=false; });
+
+    /* ══ ZOOM RUEDA ══ */
+    wrap.addEventListener('wheel',e=>{
+      e.preventDefault();
+      zoom *= e.deltaY < 0 ? 1.10 : 0.91;
+      zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, zoom));
+    },{passive:false});
+
+    /* ══ TOUCH — ARRASTRAR + PELLIZCO ══ */
+    let t0x=0,t0y=0, pinchDist0=0, isPinching=false;
+
+    wrap.addEventListener('touchstart',e=>{
+      if(e.touches.length===1){
+        isDragging=true; isPinching=false;
+        t0x=e.touches[0].clientX; t0y=e.touches[0].clientY;
+        velRX=velRY=0;
+      } else if(e.touches.length===2){
+        isDragging=false; isPinching=true;
+        const dx=e.touches[0].clientX-e.touches[1].clientX;
+        const dy=e.touches[0].clientY-e.touches[1].clientY;
+        pinchDist0=Math.hypot(dx,dy);
+      }
+    },{passive:true});
+
+    wrap.addEventListener('touchmove',e=>{
+      e.preventDefault();
+      if(e.touches.length===1 && isDragging){
+        const dx=e.touches[0].clientX-t0x;
+        const dy=e.touches[0].clientY-t0y;
+        rotY += dx*0.007; rotX += dy*0.007;
+        rotX = Math.max(-Math.PI/2+0.05, Math.min(Math.PI/2-0.05, rotX));
+        velRY=dx*0.007; velRX=dy*0.007;
+        t0x=e.touches[0].clientX; t0y=e.touches[0].clientY;
+      } else if(e.touches.length===2 && isPinching){
+        const dx=e.touches[0].clientX-e.touches[1].clientX;
+        const dy=e.touches[0].clientY-e.touches[1].clientY;
+        const dist=Math.hypot(dx,dy);
+        zoom *= dist/pinchDist0;
+        zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, zoom));
+        pinchDist0=dist;
+      }
+    },{passive:false});
+
+    wrap.addEventListener('touchend',e=>{
+      if(e.touches.length===0){ isDragging=false; isPinching=false; }
+    });
+
+    /* ══ BOTONES ══ */
+    const speeds=[0.0015,0.0035,0.009];
+    let spIdx=1;
+    document.getElementById('gal-spd-btn').addEventListener('click',()=>{
+      spIdx=(spIdx+1)%speeds.length;
+      autoSpin=speeds[spIdx];
+    });
+    document.getElementById('gal-rst-btn').addEventListener('click', resetCamera);
+
+    /* ══ RESIZE ══ */
+    window.addEventListener('resize', resize);
+    resize();
+    loop();
+  })();
+</script>
+</body>
+</html>
